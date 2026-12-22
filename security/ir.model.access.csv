@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_approval_reason_wizard_sales,approval.reason.wizard.sales,model_approval_reason_wizard,group_sales_override_manager,1,1,1,1
+access_approval_reason_wizard_finance,approval.reason.wizard.finance,model_approval_reason_wizard,group_finance_override_manager,1,1,1,1

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_order_form_b2b_credit_approval" model="ir.ui.view">
+        <field name="name">sale.order.form.b2b.credit.approval</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button
+                    name="%(b2b_credit_approval.action_open_sales_approval_wizard)d"
+                    string="Sales Review"
+                    type="action"
+                    class="btn-secondary"
+                    groups="b2b_credit_approval.group_sales_override_manager"
+                    invisible="approval_state not in ('waiting_sales', 'waiting_both')"
+                />
+                <button
+                    name="%(b2b_credit_approval.action_open_finance_approval_wizard)d"
+                    string="Finance Review"
+                    type="action"
+                    class="btn-secondary"
+                    groups="b2b_credit_approval.group_finance_override_manager"
+                    invisible="approval_state not in ('waiting_finance', 'waiting_both')"
+                />
+            </xpath>
+
+            <xpath expr="//sheet//div[@name='button_box']" position="before">
+                <div
+                    class="alert alert-warning mb-3"
+                    role="alert"
+                    invisible="approval_state in ('none', 'approved')"
+                >
+                    <strong>Approval Status:</strong>
+                    <field name="approval_state" readonly="1" class="oe_inline mx-1"/>
+                    <div class="mt-1" invisible="not hold_reason">
+                        <field name="hold_reason" nolabel="1"/>
+                    </div>
+                </div>
+            </xpath>
+
+            <xpath expr="//page[@name='other_information']//group[@name='sales_person']" position="inside">
+                <field name="sales_approved" readonly="1"/>
+                <field name="finance_approved" readonly="1"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

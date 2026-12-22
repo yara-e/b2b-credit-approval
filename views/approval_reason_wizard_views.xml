@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_approval_reason_wizard_form" model="ir.ui.view">
+        <field name="name">approval.reason.wizard.form</field>
+        <field name="model">approval.reason.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Order Approval / Rejection">
+                <group>
+                    <field name="sale_order_id"/>
+                    <field name="approval_role"/>
+                    <field name="action_type"/>
+                    <field name="reason" placeholder="Explain why this order is being approved or rejected..."/>
+                </group>
+                <footer>
+                    <button name="action_submit" string="Submit Decision" type="object" class="btn-primary"/>
+                    <button string="Cancel" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_open_sales_approval_wizard" model="ir.actions.act_window">
+        <field name="name">Sales Discount Approval</field>
+        <field name="res_model">approval.reason.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="context">{
+            'default_sale_order_id': active_id,
+            'default_approval_role': 'sales',
+            'default_action_type': 'approve'
+        }</field>
+    </record>
+
+    <record id="action_open_finance_approval_wizard" model="ir.actions.act_window">
+        <field name="name">Finance Credit Approval</field>
+        <field name="res_model">approval.reason.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="context">{
+            'default_sale_order_id': active_id,
+            'default_approval_role': 'finance',
+            'default_action_type': 'approve'
+        }</field>
+    </record>
+</odoo>

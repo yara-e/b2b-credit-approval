@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_partner_form_b2b_credit_control" model="ir.ui.view">
+        <field name="name">res.partner.form.b2b.credit.control</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='sales_purchases']//group[@name='sale']" position="after">
+                <group string="B2B Credit Control" name="b2b_credit_control">
+                    <field name="credit_limit"/>
+                    <field name="credit_hold"/>
+                    <field name="total_overdue_amount"/>
+                    <field name="total_credit_exposure"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>
